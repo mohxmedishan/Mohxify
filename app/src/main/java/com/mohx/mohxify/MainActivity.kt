@@ -119,7 +119,7 @@ class MainActivity : Activity() {
                 setTextColor(0xFFF8F5FF.toInt())
             })
             addView(TextView(this@MainActivity).apply {
-                text = "YOUR WORDS. YOUR RULES."; textSize = 9f; letterSpacing = .16f
+                text = "TEXT REPLACEMENT"; textSize = 9f; letterSpacing = .16f
                 setTextColor(0xFFB5A8D8.toInt())
             })
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -131,16 +131,16 @@ class MainActivity : Activity() {
 
         val hero = panel(0xFF17132A.toInt(), 26)
         hero.addView(TextView(this).apply {
-            text = "YOUR PERSONAL TEXT TOOLKIT"; textSize = 10f; letterSpacing = .15f
+            text = "TEXT SHORTCUTS"; textSize = 10f; letterSpacing = .15f
             typeface = Typeface.DEFAULT_BOLD; setTextColor(0xFFBBA4FF.toInt())
         })
         hero.addView(TextView(this).apply {
-            text = "Make every word\nsound like you."; textSize = 29f
+            text = "Replace words as you type."; textSize = 29f
             setLineSpacing(dp(2).toFloat(), 1f); typeface = Typeface.create("sans-serif", Typeface.BOLD)
             setTextColor(0xFFFFFFFF.toInt()); setPadding(0, dp(9), 0, dp(7))
         })
         hero.addView(TextView(this).apply {
-            text = "Personal text rules and a dedicated command pad."
+            text = "Simple shortcuts. Automatic replacement."
             textSize = 13f; setTextColor(0xFFC6BED7.toInt())
         })
         status = TextView(this).apply {
@@ -180,17 +180,6 @@ class MainActivity : Activity() {
             textSize = 11f; setTextColor(0xFFAAA0C0.toInt()); setPadding(dp(2), dp(12), dp(2), 0)
         })
         content.addView(hero)
-
-        val rewriteCard = panel()
-        addSectionHeading(rewriteCard, "ON-DEMAND WRITING", "Rewrite Mode")
-        rewriteCard.addView(TextView(this).apply {
-            text = "Transform a complete sentence or paragraph. Review the result, then copy it into any app."
-            textSize = 13f; setTextColor(0xFFC6BED7.toInt()); setPadding(0, 0, 0, dp(10))
-        })
-        rewriteCard.addView(button("Open Rewrite Mode  →") {
-            startActivity(Intent(this, RewriteModeActivity::class.java))
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(50)))
-        content.addView(rewriteCard)
 
         val loadoutCard = panel()
         addSectionHeading(loadoutCard, "YOUR WORKSPACES", "Switch your vocabulary")
