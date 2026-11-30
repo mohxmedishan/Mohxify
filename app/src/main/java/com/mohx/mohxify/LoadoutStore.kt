@@ -14,8 +14,20 @@ object LoadoutStore {
     private const val KEY_ENABLED = "enabled"
     private const val LEGACY_KEY_RULES = "rules"
 
-    // A new installation starts with one empty loadout. No example rules are inserted.
-    fun defaults(): List<Loadout> = listOf(Loadout("loadout-1", "Loadout 1", emptyList()))
+    // Starter shortcuts are immediately usable on a fresh install.
+    private fun starterRules(): List<Rule> = listOf(
+        Rule("wt", "what"),
+        Rule("js", "just"),
+        Rule("abt", "about"),
+        Rule("bcs", "because"),
+        Rule("rn", "right now"),
+        Rule("idk", "I don't know"),
+        Rule("imo", "in my opinion"),
+        Rule("btw", "by the way"),
+        Rule("omw", "on my way"),
+        Rule("brb", "be right back")
+    )
+    fun defaults(): List<Loadout> = listOf(Loadout("loadout-1", "Loadout 1", starterRules()))
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -26,6 +38,16 @@ object LoadoutStore {
         if (p.contains(KEY_LOADOUTS)) {
             val parsed = decode(p.getString(KEY_LOADOUTS, null))
             if (parsed.isNotEmpty()) {
+                // One-time starter shortcuts for an existing installation with an empty default dictionary.
+                if (!p.getBoolean("starter_rules_added_v1", false) &&
+                    parsed.size == 1 && parsed.first().id == "loadout-1" &&
+                    parsed.first().name == "Loadout 1" && parsed.first().rules.isEmpty()) {
+                    val seeded = parsed.first().copy(rules = starterRules())
+                    p.edit().putString(KEY_LOADOUTS, encode(listOf(seeded)))
+                        .putBoolean("starter_rules_added_v1", true).apply()
+                } else if (!p.getBoolean("starter_rules_added_v1", false)) {
+                    p.edit().putBoolean("starter_rules_added_v1", true).apply()
+                }
                 // Remove only the untouched sample loadouts from the previous app version.
                 // Any user-edited or user-created data is preserved.
                 val oldDefaults = listOf(
