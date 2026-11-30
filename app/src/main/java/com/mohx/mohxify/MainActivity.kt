@@ -93,7 +93,7 @@ class MainActivity : Activity() {
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(18), dp(16), dp(24))
-            setBackgroundColor(0xFF090A12.toInt())
+            setBackgroundColor(0xFF101010.toInt())
         }
         val scroll = ScrollView(this).apply { clipToPadding = false }
         val content = LinearLayout(this).apply {
@@ -129,18 +129,18 @@ class MainActivity : Activity() {
         })
         content.addView(brand)
 
-        val hero = panel(0xFF17132A.toInt(), 26)
+        val hero = panel(0xFF1B1B1B.toInt(), 12)
         hero.addView(TextView(this).apply {
-            text = "TEXT SHORTCUTS"; textSize = 10f; letterSpacing = .15f
+            text = "TEXT REPLACEMENT"; textSize = 12f; letterSpacing = .02f
             typeface = Typeface.DEFAULT_BOLD; setTextColor(0xFFBBA4FF.toInt())
         })
         hero.addView(TextView(this).apply {
-            text = "Replace words as you type."; textSize = 29f
+            text = "Shortcuts replace automatically."; textSize = 18f
             setLineSpacing(dp(2).toFloat(), 1f); typeface = Typeface.create("sans-serif", Typeface.BOLD)
             setTextColor(0xFFFFFFFF.toInt()); setPadding(0, dp(9), 0, dp(7))
         })
         hero.addView(TextView(this).apply {
-            text = "Simple shortcuts. Automatic replacement."
+            text = "Type a shortcut, press Space, and it expands."
             textSize = 13f; setTextColor(0xFFC6BED7.toInt())
         })
         status = TextView(this).apply {
@@ -181,7 +181,7 @@ class MainActivity : Activity() {
         })
         content.addView(hero)
 
-        val loadoutCard = panel()
+        val loadoutCard = panel(0xFF1B1B1B.toInt(), 12)
         addSectionHeading(loadoutCard, "YOUR WORKSPACES", "Switch your vocabulary")
         loadoutSpinner = Spinner(this).apply {
             minimumHeight = dp(50); background = rounded(0xFF24243A.toInt(), 13)
@@ -208,7 +208,7 @@ class MainActivity : Activity() {
         loadoutCard.addView(workspaceActions)
         content.addView(loadoutCard)
 
-        val rulesCard = panel()
+        val rulesCard = panel(0xFF1B1B1B.toInt(), 12)
         addSectionHeading(rulesCard, "YOUR DICTIONARY", "Every shortcut, organized")
         replacementCount = TextView(this).apply {
             textSize = 12f; setTextColor(0xFFAAA5BC.toInt()); setPadding(0, 0, 0, dp(10))
@@ -243,15 +243,9 @@ class MainActivity : Activity() {
         ruleActions.addView(button("Import rules") { showImportDialog() },
             LinearLayout.LayoutParams(0, dp(50), 1f).apply { leftMargin = dp(5) })
         rulesCard.addView(ruleActions)
-        rulesCard.addView(button("Try a shortcut  ↗") { showRuleTester() }.apply {
-            background = rounded(0xFF29243B.toInt(), 14)
-            setTextColor(0xFFE8DDFF.toInt())
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)).apply {
-            topMargin = dp(7)
-        })
         content.addView(rulesCard)
 
-        val dataCard = panel()
+        val dataCard = panel(0xFF1B1B1B.toInt(), 12)
         addSectionHeading(dataCard, "PORTABILITY", "Your data stays yours")
         dataCard.addView(button("Copy loadout rules") {
             copy(BulkRuleParser.export(LoadoutStore.active(this).rules)); toast("Loadout rules copied")
@@ -265,7 +259,7 @@ class MainActivity : Activity() {
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)).apply { topMargin = dp(8) })
         content.addView(dataCard)
 
-        val updateCard = panel()
+        val updateCard = panel(0xFF1B1B1B.toInt(), 12)
         addSectionHeading(updateCard, "APP UPDATES", "Keep Mohxify current")
         updateStatus = TextView(this).apply {
             text = if (isDebugBuild()) "Debug build · signed releases need a one-time reinstall" else "Installed version ${currentVersion()} · Checking for updates when online"
@@ -427,7 +421,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(13), dp(13), dp(13), dp(13))
             background = GradientDrawable().apply {
-                setColor(color); cornerRadius = dp(radius).toFloat(); setStroke(dp(1), 0xFF302B43.toInt())
+                setColor(color); cornerRadius = dp(radius).toFloat(); setStroke(dp(1), 0xFF303030.toInt())
             }
             elevation = dp(2).toFloat()
             layoutParams = LinearLayout.LayoutParams(
@@ -607,58 +601,6 @@ class MainActivity : Activity() {
             } else 10
             refresh()
         }
-    }
-
-    private fun showRuleTester() {
-        val input = EditText(this).apply {
-            hint = "Type a trigger word, e.g. what"
-            setSingleLine(true)
-            textSize = 15f
-            setTextColor(0xFFF7F3FF.toInt())
-            setHintTextColor(0xFFAAA4BC.toInt())
-            inputType = InputType.TYPE_CLASS_TEXT
-            background = rounded(0xFF24243A.toInt(), 14)
-            setPadding(dp(14), dp(10), dp(14), dp(10))
-        }
-        val result = TextView(this).apply {
-            text = "Your replacement preview will appear here."
-            textSize = 14f
-            setTextColor(0xFFC7B4FF.toInt())
-            setPadding(dp(2), dp(14), dp(2), dp(4))
-        }
-        val alternatives = TextView(this).apply {
-            textSize = 12f
-            setTextColor(0xFFAAA4BC.toInt())
-        }
-        val content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(8), dp(18), dp(8))
-            addView(input)
-            addView(result)
-            addView(alternatives)
-        }
-        input.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val word = s?.toString()?.trim().orEmpty()
-                val matches = if (word.isBlank() || word.any { it.isWhitespace() }) emptyList()
-                    else ReplacementEngine.alternatives(word, LoadoutStore.active(this@MainActivity).rules)
-                result.text = when {
-                    word.isBlank() -> "Your replacement preview will appear here."
-                    word.any { it.isWhitespace() } -> "Enter one trigger word at a time."
-                    matches.isEmpty() -> "No matching rule in this workspace."
-                    else -> "$word  →  ${matches.first()}"
-                }
-                alternatives.text = if (matches.size > 1) "Other alternatives: ${matches.drop(1).joinToString("  ·  ")}" else ""
-            }
-            override fun afterTextChanged(s: Editable?) = Unit
-        })
-        AlertDialog.Builder(this)
-            .setTitle("Try a shortcut")
-            .setMessage("Test the active workspace without typing in another app.")
-            .setView(content)
-            .setPositiveButton("Done", null)
-            .show()
     }
 
     private fun showHowToUse() {
