@@ -31,7 +31,13 @@ class MohxifyAccessibilityService : AccessibilityService() {
             suppressedReentry = null
             return
         }
-        val node = event.source ?: return
+        val eventNode = event.source
+        val node = if (eventNode?.isEditable == true) {
+            eventNode
+        } else {
+            eventNode?.recycle()
+            rootInActiveWindow?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: return
+        }
         try {
             if (!node.isEditable || !node.isEnabled || node.isPassword) return
             val current = node.text?.toString() ?: return
