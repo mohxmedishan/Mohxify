@@ -81,7 +81,7 @@ object LoadoutStore {
         val legacy = p.getString(LEGACY_KEY_RULES, null)
         val migratedRules = decodeRules(legacy)
         val initial = listOf(Loadout(
-            "loadout-1", "Loadout 1", migratedRules
+            "loadout-1", "Loadout 1", migratedRules.ifEmpty { starterRules() }
         ))
         p.edit()
             .putString(KEY_LOADOUTS, encode(initial))
