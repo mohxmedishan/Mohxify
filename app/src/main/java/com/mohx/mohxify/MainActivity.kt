@@ -677,11 +677,11 @@ class MainActivity : Activity() {
             })
         }
         section("1. Turn it on", "Open Android Accessibility settings, find Mohxify under installed or downloaded apps, and allow the service. Return to Mohxify and switch the main toggle on. Both steps are needed.")
-        section("2. Create a shortcut", "Tap + Add replacement. Enter the word you will type as the trigger, then enter what it should become. Example: what → wt, because → bcs. Save the rule.")
-        section("3. Use it while typing", "Open a supported text field in any app with your usual keyboard. Type the trigger as a complete word, then press Space. Example: type “what ” and Mohxify changes it to “wt ”. Keep typing normally.")
+        section("2. Create a shortcut", "Tap + Add replacement. Enter the shortcut you type, then the full word or phrase it should become. Example: wt → what, js → just, bcs → because. Save the rule.")
+        section("3. Use it while typing", "Open a supported text field in any app with your usual keyboard. Type the shortcut as a complete word, then press Space. Example: type “wt ” and Mohxify changes it to “what ”. Keep typing normally.")
         section("4. Cycle alternatives", "Give one trigger more than one replacement, such as hello → hey and hello → hi. After the first replacement, press Backspace once to move to the next alternative. This only works immediately after the replacement and its generated space.")
         section("5. Keep different vocabularies", "Create separate workspaces for school, casual chat, gaming or anything else. Select a workspace to activate its dictionary. Edit, copy or delete workspaces from the buttons below the selector.")
-        section("6. Import and back up", "Use Import rules to paste or load a text file. The format is one rule per line: what: wt. Review the preview before merging or replacing. Use Back up all loadouts to save a JSON backup before reinstalling or changing devices.")
+        section("6. Import and back up", "Use Import rules to paste or load a text file. The format is one rule per line: wt: what. Review the preview before merging or replacing. Use Back up all loadouts to save a JSON backup before reinstalling or changing devices.")
         section("Good to know", "Mohxify works only in supported editable text fields. Password fields are skipped, and some apps use custom editors that Android does not expose. Your dictionaries are stored locally on this device. The Accessibility service is what lets Mohxify detect completed words.")
         val scroll = ScrollView(this).apply {
             addView(guide)
@@ -779,14 +779,14 @@ class MainActivity : Activity() {
             setPadding(dp(20), dp(8), dp(20), 0)
         }
         val from = EditText(this).apply {
-            hint = "Original word"; setSingleLine(true); setText(existing?.from ?: "")
+            hint = "Shortcut you type (e.g. wt)"; setSingleLine(true); setText(existing?.from ?: "")
         }
         val existingTargets = existing?.let { selected ->
             LoadoutStore.active(this).rules.filter { it.from.equals(selected.from, true) }
                 .joinToString("\n") { it.to }
         }.orEmpty()
         val to = EditText(this).apply {
-            hint = "Replacement (one per line for synonyms)"
+            hint = "Replace it with (one per line for synonyms)"
             minLines = 2
             gravity = Gravity.TOP
             setText(existingTargets)
@@ -825,7 +825,7 @@ class MainActivity : Activity() {
 
     private fun showImportDialog() {
         val input = EditText(this).apply {
-            hint = "what: wt;\njust: js;\nabout: abt;"
+            hint = "wt: what;\njs: just;\nabt: about;"
             minLines = 5
             gravity = Gravity.TOP
         }
