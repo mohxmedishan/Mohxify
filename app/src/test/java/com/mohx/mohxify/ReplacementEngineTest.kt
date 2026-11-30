@@ -4,6 +4,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ReplacementEngineTest {
+    @Test fun freshDictionaryHasExpectedShortcutDirection() {
+        val rules = LoadoutStore.defaults().first().rules
+        assertEquals("what", ReplacementEngine.replaceWord("wt", rules))
+        assertEquals("just", ReplacementEngine.replaceWord("js", rules))
+        assertEquals("because", ReplacementEngine.replaceWord("bcs", rules))
+    }
+
     @Test fun matchingIsCaseInsensitive() {
         assertEquals("thou", ReplacementEngine.replaceWord("you", listOf(Rule("You", "thou"))))
     }
